@@ -22,7 +22,7 @@ def main() -> None:
         raise SystemExit("plugin version must be semantic x.y.z")
 
     mcp = json.loads((ROOT / "mcp.json").read_text())
-    arc = (mcp.get("mcpServers") or {}).get("arc") or {}
+    arc = (mcp.get("mcpServers") or {}).get("arc-cloud") or {}
     if arc.get("url") != "https://agentcodelab.com/mcp":
         raise SystemExit("Arc MCP must use the production HTTPS endpoint")
     if "headers" in arc or "env" in arc:

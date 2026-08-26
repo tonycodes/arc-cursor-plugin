@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "arc": {
+    "arc-cloud": {
       "url": "https://agentcodelab.com/mcp"
     }
   }

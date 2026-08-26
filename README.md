@@ -21,6 +21,8 @@ ln -s "$PWD" ~/.cursor/plugins/local/arc-code-intelligence
 
 Open **Customize**, enable Arc, and complete the OAuth login. No API key is stored in this repository or in the plugin configuration.
 
+The hosted server is registered as `arc-cloud` so it can coexist with a local `arc` graph server.
+
 ## Cloud Agents
 
 The MCP server uses the authenticated Arc account or organization as its scope. A cloud agent can work in one checked-out repository while using Arc to find symbols, dependency relationships, and impact in other indexed repositories. It does not need to clone the full estate.

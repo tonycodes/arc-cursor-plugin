@@ -1,0 +1,36 @@
+# Arc for Cursor
+
+Arc gives Cursor agents structural code intelligence for the current repository and authenticated context across an organization's entire code estate.
+
+## Included
+
+- Hosted Arc MCP connection using OAuth discovery
+- Always-on guidance for cross-repository impact checks
+- `arc-estate-context` skill for ownership and dependency research
+- Read-only `estate-explorer` agent
+- `/arc-context` command for a compact context brief
+
+## Install locally
+
+Symlink this repository into Cursor's local plugin directory, then reload Cursor:
+
+```bash
+mkdir -p ~/.cursor/plugins/local
+ln -s "$PWD" ~/.cursor/plugins/local/arc-code-intelligence
+```
+
+Open **Customize**, enable Arc, and complete the OAuth login. No API key is stored in this repository or in the plugin configuration.
+
+## Cloud Agents
+
+The MCP server uses the authenticated Arc account or organization as its scope. A cloud agent can work in one checked-out repository while using Arc to find symbols, dependency relationships, and impact in other indexed repositories. It does not need to clone the full estate.
+
+## Validate
+
+```bash
+python3 scripts/validate.py
+```
+
+## Marketplace status
+
+The package follows Cursor's `.cursor-plugin/plugin.json` format. Cursor Marketplace publication requires manual review and a public source repository.

@@ -1,0 +1,20 @@
+{
+  "name": "arc-code-intelligence",
+  "version": "0.1.0",
+  "description": "Give Cursor agents repository graphs, impact analysis, and authenticated cross-repository context from Arc.",
+  "author": {
+    "name": "Tony Codes",
+    "email": "me@tony.codes"
+  },
+  "homepage": "https://agentcodelab.com",
+  "repository": "https://origin.cursor.com/tonycodes/arc_plugin_cursor.git",
+  "license": "MIT",
+  "keywords": [
+    "code-intelligence",
+    "knowledge-graph",
+    "multi-repository",
+    "impact-analysis",
+    "mcp"
+  ],
+  "logo": "assets/arc-logo.svg"
+}

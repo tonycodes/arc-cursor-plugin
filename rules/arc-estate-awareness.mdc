@@ -1,0 +1,16 @@
+---
+description: Use Arc's repository graph and code estate before making changes with cross-repository impact.
+alwaysApply: true
+---
+
+# Arc code intelligence
+
+Use Arc as the source of structural context when its MCP tools are available.
+
+- Before changing shared APIs, packages, authentication, schemas, deployment contracts, or public types, search the code estate for consumers and providers.
+- Use `get_estate_context` first when a task may span repositories or the owning repository is unclear.
+- Use `traverse_code_estate` to inspect runtime package dependencies. Never infer an ambiguous package provider when Arc reports more than one.
+- Use repository graph tools for symbol callers, imports, tests, affected flows, and blast radius after identifying the relevant repository.
+- Treat stale or error freshness as last-good context, not proof that the latest revision was indexed.
+- Keep searches narrow and cite repository, file path, and symbol names in conclusions.
+- Do not clone unrelated repositories merely to inspect them. Query Arc first, then open only repositories required for implementation.

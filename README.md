@@ -11,6 +11,16 @@ Arc gives Cursor agents structural code intelligence for the current repository 
 - Read-only `estate-explorer` agent
 - `/arc-context` command for a compact context brief
 
+## Install from the private marketplace
+
+Add the Origin repository as a user marketplace:
+
+```bash
+cursor-agent plugin marketplace add https://origin.cursor.com/tonycodes/arc_plugin_cursor.git
+```
+
+Open **Customize**, install **Arc Code Intelligence** from `arc-marketplace`, enable it, and complete the OAuth login.
+
 ## Install locally
 
 Symlink this repository into Cursor's local plugin directory, then reload Cursor:
@@ -38,4 +48,4 @@ python3 scripts/validate.py
 
 ## Marketplace status
 
-The package follows Cursor's `.cursor-plugin/plugin.json` format. Cursor Marketplace publication requires manual review and a public source repository.
+The repository is also a private `arc-marketplace` for controlled validation. Public Cursor Marketplace publication still requires manual review and a public source repository.

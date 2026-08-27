@@ -20,6 +20,17 @@ def main() -> None:
         raise SystemExit("plugin name must be lowercase kebab-case")
     if not re.fullmatch(r"\d+\.\d+\.\d+", manifest.get("version", "")):
         raise SystemExit("plugin version must be semantic x.y.z")
+    for path in (
+        ROOT / ".cursor-plugin" / "marketplace.json",
+        ROOT / ".claude-plugin" / "marketplace.json",
+    ):
+        marketplace = json.loads(path.read_text())
+        plugins = marketplace.get("plugins") or []
+        if not any(
+            plugin.get("name") == name and plugin.get("source") == "./"
+            for plugin in plugins
+        ):
+            raise SystemExit(f"{path.parent.name} marketplace does not expose {name}")
 
     mcp = json.loads((ROOT / "mcp.json").read_text())
     arc = (mcp.get("mcpServers") or {}).get("arc-cloud") or {}
@@ -42,6 +53,8 @@ def main() -> None:
         ROOT / "agents" / "estate-explorer.md",
         ROOT / "commands" / "arc-context.md",
         ROOT / "scripts" / "arc_workspace_bridge.py",
+        ROOT / ".cursor-plugin" / "marketplace.json",
+        ROOT / ".claude-plugin" / "marketplace.json",
         ROOT / manifest["logo"],
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]

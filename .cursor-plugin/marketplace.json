@@ -1,0 +1,13 @@
+{
+  "name": "arc-marketplace",
+  "owner": {
+    "name": "Tony Codes",
+    "email": "me@tony.codes"
+  },
+  "plugins": [
+    {
+      "name": "arc-code-intelligence",
+      "source": "./"
+    }
+  ]
+}

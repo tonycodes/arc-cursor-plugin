@@ -1,0 +1,20 @@
+{
+  "name": "arc-marketplace",
+  "metadata": {
+    "description": "Arc code intelligence for Cursor and compatible agents"
+  },
+  "owner": {
+    "name": "Tony Codes",
+    "email": "me@tony.codes"
+  },
+  "plugins": [
+    {
+      "name": "arc-code-intelligence",
+      "description": "Repository graphs and authenticated cross-repository code estate context",
+      "source": "./",
+      "category": "developer-tools",
+      "homepage": "https://agentcodelab.com",
+      "tags": ["code-intelligence", "knowledge-graph", "mcp", "impact-analysis"]
+    }
+  ]
+}

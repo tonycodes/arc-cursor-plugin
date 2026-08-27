@@ -16,7 +16,7 @@ Arc gives Cursor agents structural code intelligence for the current repository 
 Add the Origin repository as a user marketplace:
 
 ```bash
-cursor-agent plugin marketplace add https://origin.cursor.com/tonycodes/arc_plugin_cursor.git
+cursor-agent plugin marketplace add https://github.com/tonycodes/arc-cursor-plugin
 ```
 
 Open **Customize**, install **Arc Code Intelligence** from `arc-marketplace`, enable it, and complete the OAuth login.

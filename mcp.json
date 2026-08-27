@@ -2,6 +2,15 @@
   "mcpServers": {
     "arc-cloud": {
       "url": "https://agentcodelab.com/mcp"
+    },
+    "arc-workspace": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/arc_workspace_bridge.py"
+      ],
+      "env": {
+        "ARC_WORKSPACE_ROOT": "${CLAUDE_PROJECT_DIR}"
+      }
     }
   }
 }

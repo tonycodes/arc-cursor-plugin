@@ -28,11 +28,20 @@ def main() -> None:
     if "headers" in arc or "env" in arc:
         raise SystemExit("Arc uses OAuth discovery; do not embed credentials")
 
+    workspace = (mcp.get("mcpServers") or {}).get("arc-workspace") or {}
+    if workspace.get("command") != "python3":
+        raise SystemExit("Arc workspace bridge must use python3")
+    if workspace.get("args") != ["${CLAUDE_PLUGIN_ROOT}/scripts/arc_workspace_bridge.py"]:
+        raise SystemExit("Arc workspace bridge must use the plugin-root launcher")
+    if workspace.get("env") != {"ARC_WORKSPACE_ROOT": "${CLAUDE_PROJECT_DIR}"}:
+        raise SystemExit("Arc workspace bridge must receive the current project directory")
+
     required = [
         ROOT / "rules" / "arc-estate-awareness.mdc",
         ROOT / "skills" / "arc-estate-context" / "SKILL.md",
         ROOT / "agents" / "estate-explorer.md",
         ROOT / "commands" / "arc-context.md",
+        ROOT / "scripts" / "arc_workspace_bridge.py",
         ROOT / manifest["logo"],
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]

@@ -12,5 +12,6 @@ Use Arc as the source of structural context when its MCP tools are available.
 - Use `traverse_code_estate` to inspect runtime package dependencies. Never infer an ambiguous package provider when Arc reports more than one.
 - Use repository graph tools for symbol callers, imports, tests, affected flows, and blast radius after identifying the relevant repository.
 - Treat stale or error freshness as last-good context, not proof that the latest revision was indexed.
+- Cursor-managed Cloud Agents automatically publish clean checked-out workspaces to the authenticated estate. This estate-only snapshot supports cross-repository discovery; it is not a full hosted repository graph.
 - Keep searches narrow and cite repository, file path, and symbol names in conclusions.
 - Do not clone unrelated repositories merely to inspect them. Query Arc first, then open only repositories required for implementation.

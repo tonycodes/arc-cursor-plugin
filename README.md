@@ -40,6 +40,8 @@ The MCP server uses the authenticated Arc account or organization as its scope. 
 
 The `arc-workspace` stdio server automatically builds and publishes a repository symbol snapshot when the plugin runs on a Cursor-managed Cloud Agent VM. Publication is estate-only: it powers authenticated cross-repository estate search and does not create or replace a hosted full graph shard. The bridge remains disabled on local Cursor sessions, refuses dirty worktrees or origins outside the Cloud Agent's OIDC repository claims, and sends only graph symbols plus size-capped dependency manifests. No repository source files are uploaded.
 
+Cursor Cloud does not mount marketplace plugin files into agent VMs. The MCP launcher therefore downloads the bridge from an immutable public commit, verifies its pinned SHA-256 digest, and executes it in memory.
+
 ## Validate
 
 ```bash

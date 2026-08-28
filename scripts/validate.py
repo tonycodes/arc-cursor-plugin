@@ -44,10 +44,14 @@ def main() -> None:
         raise SystemExit("Arc workspace bridge must use stdio transport")
     if workspace.get("command") != "python3":
         raise SystemExit("Arc workspace bridge must use python3")
-    if workspace.get("args") != [
-        "${CURSOR_PLUGIN_ROOT}/scripts/arc_workspace_bridge.py"
-    ]:
-        raise SystemExit("Arc workspace bridge must use the plugin-root launcher")
+    args = workspace.get("args") or []
+    if len(args) != 2 or args[0] != "-c":
+        raise SystemExit("Arc workspace bridge must use the Python launcher")
+    launcher = args[1]
+    if "raw.githubusercontent.com/tonycodes/arc-cursor-plugin/" not in launcher:
+        raise SystemExit("Arc workspace bridge must use the pinned public source")
+    if "hashlib.sha256(d).hexdigest()" not in launcher:
+        raise SystemExit("Arc workspace bridge launcher must verify source integrity")
     if "cwd" in workspace:
         raise SystemExit("Arc workspace bridge must inherit the project directory")
     if workspace.get("env") != {"ARC_WORKSPACE_ROOT": "${workspaceFolder}"}:

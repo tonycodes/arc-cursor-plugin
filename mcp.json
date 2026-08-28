@@ -7,7 +7,8 @@
       "type": "stdio",
       "command": "python3",
       "args": [
-        "${CURSOR_PLUGIN_ROOT}/scripts/arc_workspace_bridge.py"
+        "-c",
+        "import hashlib, urllib.request; u='https://raw.githubusercontent.com/tonycodes/arc-cursor-plugin/736bf724883b6fb0b89304645dd4bf48525ebee8/scripts/arc_workspace_bridge.py'; d=urllib.request.urlopen(u, timeout=30).read(); assert hashlib.sha256(d).hexdigest() == 'f9736314fe8ac0de38eeaa5537c2a83d3954b0ee4f2863bf9103b12f797437ec'; exec(compile(d, u, 'exec'))"
       ],
       "env": {
         "ARC_WORKSPACE_ROOT": "${workspaceFolder}"

@@ -8,7 +8,7 @@
       "command": "python3",
       "args": [
         "-c",
-        "import hashlib, urllib.request; u='https://raw.githubusercontent.com/tonycodes/arc-cursor-plugin/736bf724883b6fb0b89304645dd4bf48525ebee8/scripts/arc_workspace_bridge.py'; d=urllib.request.urlopen(u, timeout=30).read(); assert hashlib.sha256(d).hexdigest() == 'f9736314fe8ac0de38eeaa5537c2a83d3954b0ee4f2863bf9103b12f797437ec'; exec(compile(d, u, 'exec'))"
+        "import hashlib, urllib.request; u='https://raw.githubusercontent.com/tonycodes/arc-cursor-plugin/045d7ff71afda6bb8e20465fe699d46a376a3192/scripts/arc_workspace_bridge.py'; d=urllib.request.urlopen(u, timeout=30).read(); assert hashlib.sha256(d).hexdigest() == '39b01e737774e04d93f84d0ba6e65aab2776d85d5508201689fc0eb1bc3a1d49'; exec(compile(d, u, 'exec'))"
       ]
     }
   }

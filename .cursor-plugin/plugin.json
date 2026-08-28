@@ -1,6 +1,6 @@
 {
   "name": "arc-code-intelligence",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Give Cursor agents repository graphs, impact analysis, and authenticated cross-repository context from Arc.",
   "author": {
     "name": "Tony Codes",

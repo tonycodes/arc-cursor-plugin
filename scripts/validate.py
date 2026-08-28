@@ -54,8 +54,8 @@ def main() -> None:
         raise SystemExit("Arc workspace bridge launcher must verify source integrity")
     if "cwd" in workspace:
         raise SystemExit("Arc workspace bridge must inherit the project directory")
-    if workspace.get("env") != {"ARC_WORKSPACE_ROOT": "${workspaceFolder}"}:
-        raise SystemExit("Arc workspace bridge must receive the current project directory")
+    if "env" in workspace:
+        raise SystemExit("Arc workspace bridge must inherit the Cloud workspace")
 
     required = [
         ROOT / "rules" / "arc-estate-awareness.mdc",

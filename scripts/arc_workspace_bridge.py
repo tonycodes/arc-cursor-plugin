@@ -7,10 +7,12 @@ import base64
 import json
 import os
 from pathlib import Path
+import shutil
 import socket
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from urllib import error, request
@@ -186,13 +188,41 @@ def api_request(socket_path: str, endpoint: str, payload: dict) -> dict:
 
 
 def build_graph(root: Path) -> Path:
+    temporary_target = None
     try:
+        env = None
+        command = (*BUILD_COMMAND, str(root))
+        if shutil.which("uvx") is None:
+            temporary_target = tempfile.TemporaryDirectory(prefix="arc-crg-")
+            install = subprocess.run(
+                (
+                    sys.executable, "-m", "pip", "install",
+                    "--disable-pip-version-check", "--quiet", "--target",
+                    temporary_target.name, "code-review-graph==2.3.8",
+                ),
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300,
+                check=False,
+            )
+            if install.returncode:
+                raise SyncError()
+            env = os.environ.copy()
+            env["PYTHONPATH"] = os.pathsep.join(filter(None, (
+                temporary_target.name, env.get("PYTHONPATH"),
+            )))
+            command = (
+                sys.executable, "-c",
+                "from code_review_graph.cli import main; main()",
+                "build", "--repo", str(root),
+            )
         result = subprocess.run(
-            (*BUILD_COMMAND, str(root)), cwd=root, stdout=subprocess.PIPE,
+            command, cwd=root, env=env, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, timeout=900, check=False,
         )
     except (OSError, subprocess.SubprocessError) as exc:
         raise SyncError() from exc
+    finally:
+        if temporary_target is not None:
+            temporary_target.cleanup()
     if result.returncode:
         raise SyncError()
     graph = root / ".code-review-graph" / "graph.db"

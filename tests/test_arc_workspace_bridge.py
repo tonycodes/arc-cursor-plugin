@@ -134,6 +134,27 @@ class BridgeTests(unittest.TestCase):
             self.assertEqual(bridge.get_status(), "error")
             self.assertEqual(endpoints, ["begin", "abort"])
 
+    def test_build_graph_installs_crg_when_uvx_is_unavailable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            graph = root / ".code-review-graph" / "graph.db"
+
+            def run(command, **_kwargs):
+                if "code-review-graph==2.3.8" not in command:
+                    graph.parent.mkdir()
+                    graph.touch()
+                return subprocess.CompletedProcess(command, 0)
+
+            with mock.patch.object(bridge.shutil, "which", return_value=None), \
+                 mock.patch.object(bridge.subprocess, "run", side_effect=run) as runner:
+                self.assertEqual(bridge.build_graph(root), graph)
+
+            install, build = runner.call_args_list
+            self.assertIn("code-review-graph==2.3.8", install.args[0])
+            self.assertEqual(build.args[0][0], sys.executable)
+            self.assertIn("code_review_graph.cli", build.args[0][2])
+            self.assertIn("PYTHONPATH", build.kwargs["env"])
+
     def test_symbol_batches_stay_below_http_budget(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
